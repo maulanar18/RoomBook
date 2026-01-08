@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  email     String     @unique
+  password  String
+  name      String
+  role      Role       @default(STUDENT)
+  status    UserStatus @default(PENDING)
+  studentId String?    @map("student_id")
+  bookings  Booking[]
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+model Room {
+  id          Int       @id @default(autoincrement())
+  name        String
+  capacity    Int
+  location    String
+  description String?   @db.Text
+  photoUrl    String?   @map("photo_url")
+  isActive    Boolean   @default(true) @map("is_active")
+  bookings    Booking[]
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@map("rooms")
+}
+
+model Booking {
+  id               Int           @id @default(autoincrement())
+  userId           Int           @map("user_id")
+  roomId           Int           @map("room_id")
+  startTime        DateTime      @map("start_time")
+  endTime          DateTime      @map("end_time")
+  title            String
+  purpose          String?       @db.Text
+  status           BookingStatus @default(PENDING)
+  qrCodeToken      String        @unique @map("qr_code_token")
+  rejectionReason  String?       @map("rejection_reason") @db.Text
+  checkInTime      DateTime?     @map("check_in_time")
+  isRecurring      Boolean       @default(false) @map("is_recurring")
+  recurringPattern String?       @map("recurring_pattern")
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room             Room          @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+
+  @@index([roomId, startTime, endTime])
+  @@index([userId])
+  @@index([status])
+  @@map("bookings")
+}
+
+enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CHECKED_IN
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+model SystemSetting {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("system_settings")
+}
