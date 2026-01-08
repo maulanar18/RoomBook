@@ -17,7 +17,7 @@ Navigation bar dan kartu dashboard tidak tampil dengan benar di perangkat mobile
 
 ### Screenshot
 
-_(Masukkan screenshot layout mobile yang sudah diperbaiki di sini)_
+![Responsive Layout](/docs/screenshoot/debugging/responsive-layout.png)
 
 ---
 
@@ -38,7 +38,7 @@ Filter dropdown kustom di halaman Rooms tertutup oleh kartu ruangan di bawahnya.
 
 ### Screenshot
 
-_(Masukkan screenshot dropdown yang sudah berfungsi normal di sini)_
+![Dropdown](/docs/screenshoot/debugging/Dropdown.png)
 
 ---
 
@@ -58,20 +58,6 @@ Frontend tidak bisa berkomunikasi dengan Backend saat awal setup.
 
 ### Screenshot
 
-_(Masukkan screenshot tab Network yang menampilkan respon 200 OK)_
+![API Cors](/docs/screenshoot/debugging/Api-cors.png)
 
 ---
-
-## 4. Debugging Middleware & Autentikasi
-
-### Masalah
-
-Route halaman Admin bisa diakses oleh mahasiswa biasa.
-
-- **Gejala**: Mahasiswa yang login bisa melihat tab "Admin" di navigasi.
-- **Penyebab**: Kesalahan logika pada store `auth.js` atau kurangnya pengecekan `role` di sisi backend.
-
-### Solusi
-
-- Membuat properti computed `isAdmin` di `AppNavbar.vue` untuk menyembunyikan menu secara visual.
-- Menambahkan middleware `verifyToken` dan `isAdmin` di setiap route backend yang sensitif.

@@ -1,5 +1,9 @@
 # 📚 RoomBook - Smart Campus Room Booking System
 
+---
+![Home Page](/docs/screenshoot/landing-page/homepage.png)
+---
+
 > **Project UAS Pemrograman Web Lanjut**
 >
 > Sistem peminjaman ruangan kampus berbasis web yang responsif, dinamis, dan terintegrasi.
